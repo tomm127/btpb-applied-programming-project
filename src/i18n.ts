@@ -1,4 +1,5 @@
 export type Language = 'en' | 'it';
+
 export const DEFAULT_LANGUAGE: Language = 'en';
 export const LANGUAGE_STORAGE_KEY = 'btpb:language';
 
@@ -6,42 +7,135 @@ const translations = {
   en: {
     appName: 'Baby Ti Porto al Biliardino',
     subtitle: 'Real-Time Foosball Tournament Manager',
-    projectStatus: 'Course project · Version 0.1',
-    language: 'Language', home: 'Home', admin: 'Admin', player: 'Player', tv: 'TV',
+    projectStatus: 'Course project · Version 0.2',
+    language: 'Language',
+    home: 'Home',
+    admin: 'Admin',
+    player: 'Player',
+    tv: 'TV',
     chooseView: 'Choose a view',
-    chooseViewCopy: 'The first prototype separates the platform into three roles. Tournament logic and the shared backend will be added incrementally.',
+    chooseViewCopy:
+      'Version 0.2 adds a first tournament data model and a functional setup draft while keeping the three role-specific interfaces separate.',
     adminTitle: 'Admin control',
-    adminCopy: 'The organizer will configure teams, groups, tables and rules, manage the queue and supervise results.',
+    adminCopy:
+      'Configure the first tournament settings now. Queue management, assignments and result correction will be added in later milestones.',
     playerTitle: 'Player phone',
-    playerCopy: 'Each team will use a phone to follow its next match, table and queue position and later operate its own match.',
+    playerCopy:
+      'The player view now shows the planned information hierarchy using demo tournament data. Match actions will be connected later.',
     tvTitle: 'Shared TV',
-    tvCopy: 'A read-only screen will show active tables, timers and upcoming matches for everyone at the venue.',
+    tvCopy:
+      'The TV view previews the read-only live board with active tables and the upcoming queue.',
     currentScope: 'Current scope',
-    currentScopeCopy: 'This first milestone focuses on the application structure, role separation, responsive layout and bilingual interface.',
+    currentScopeCopy:
+      'Bilingual UI, role separation, local tournament draft, Supabase client scaffold and the first versioned PostgreSQL migration.',
     nextMilestone: 'Next milestone',
-    nextMilestoneCopy: 'Connect Supabase and define the tournament, team, group, table and match data model.',
-    back: 'Back', readOnly: 'Read-only', fullControl: 'Full control', teamInteraction: 'Team interaction', planned: 'Planned', status: 'Status'
+    nextMilestoneCopy:
+      'Connect a Supabase project, add authentication/permissions and persist tournament setup in the database.',
+    back: 'Back',
+    readOnly: 'Read-only',
+    fullControl: 'Full control',
+    teamInteraction: 'Team interaction',
+    planned: 'Planned',
+    status: 'Status',
+    adminSetup: 'Tournament setup',
+    adminSetupHint: 'This form is functional and currently saves a local draft in this browser.',
+    tournamentName: 'Tournament name',
+    expectedTeams: 'Expected teams',
+    tables: 'Tables',
+    matchDuration: 'Match duration (minutes)',
+    saveDraft: 'Save draft',
+    saved: 'Draft saved',
+    notSaved: 'Not saved yet',
+    backendFoundation: 'Backend foundation',
+    supabaseReady: 'Supabase configuration detected',
+    supabaseMissing: 'Supabase not connected yet',
+    schemaReady: 'Initial PostgreSQL schema is versioned in supabase/migrations.',
+    playerDemo: 'Demo team view',
+    nextMatch: 'Next match',
+    queuePosition: 'Matches ahead',
+    assignedTable: 'Assigned table',
+    startTimer: 'Start timer',
+    submitResult: 'Submit result',
+    laterMilestone: 'Next milestone',
+    tvDemo: 'Live board preview',
+    activeTables: 'Active tables',
+    upcoming: 'Upcoming',
+    field: 'Table',
+    playing: 'Playing',
+    waiting: 'Waiting',
+    demoData: 'Demo data',
+    saveNote: 'Local draft only · database persistence comes next',
+    architecture: 'Data model',
+    architectureCopy: 'Tournament → groups / teams / tables → matches and queue state.',
   },
   it: {
     appName: 'Baby Ti Porto al Biliardino',
     subtitle: 'Gestore di tornei di biliardino in tempo reale',
-    projectStatus: 'Progetto del corso · Versione 0.1',
-    language: 'Lingua', home: 'Home', admin: 'Admin', player: 'Giocatore', tv: 'TV',
+    projectStatus: 'Progetto del corso · Versione 0.2',
+    language: 'Lingua',
+    home: 'Home',
+    admin: 'Admin',
+    player: 'Giocatore',
+    tv: 'TV',
     chooseView: 'Scegli una vista',
-    chooseViewCopy: 'Il primo prototipo separa la piattaforma in tre ruoli. La logica del torneo e il backend condiviso verranno aggiunti progressivamente.',
+    chooseViewCopy:
+      'La versione 0.2 aggiunge un primo modello dati del torneo e un setup funzionante, mantenendo separate le tre interfacce per ruolo.',
     adminTitle: 'Controllo admin',
-    adminCopy: 'L’organizzatore potrà configurare squadre, gironi, campi e regole, gestire la coda e supervisionare i risultati.',
+    adminCopy:
+      'Configura ora le prime impostazioni del torneo. Gestione coda, assegnazioni e correzione risultati arriveranno nelle prossime milestone.',
     playerTitle: 'Telefono giocatore',
-    playerCopy: 'Ogni squadra userà un telefono per seguire prossima partita, campo e posizione in coda e, più avanti, gestire la propria partita.',
+    playerCopy:
+      'La vista giocatore mostra ora la gerarchia delle informazioni prevista usando dati demo. Le azioni partita verranno collegate più avanti.',
     tvTitle: 'TV condivisa',
-    tvCopy: 'Uno schermo in sola lettura mostrerà campi attivi, timer e prossime partite a tutti i presenti.',
+    tvCopy:
+      'La vista TV mostra un’anteprima della schermata live in sola lettura con campi attivi e prossime partite.',
     currentScope: 'Scope attuale',
-    currentScopeCopy: 'Questa prima milestone si concentra sulla struttura dell’applicazione, la separazione dei ruoli, il layout responsive e l’interfaccia bilingue.',
+    currentScopeCopy:
+      'UI bilingue, separazione dei ruoli, bozza torneo locale, client Supabase e prima migration PostgreSQL versionata.',
     nextMilestone: 'Prossima milestone',
-    nextMilestoneCopy: 'Collegare Supabase e definire il modello dati per torneo, squadre, gironi, campi e partite.',
-    back: 'Indietro', readOnly: 'Sola lettura', fullControl: 'Controllo completo', teamInteraction: 'Interazione squadra', planned: 'Pianificato', status: 'Stato'
-  }
+    nextMilestoneCopy:
+      'Collegare un progetto Supabase, aggiungere autenticazione/permessi e salvare il setup del torneo nel database.',
+    back: 'Indietro',
+    readOnly: 'Sola lettura',
+    fullControl: 'Controllo completo',
+    teamInteraction: 'Interazione squadra',
+    planned: 'Pianificato',
+    status: 'Stato',
+    adminSetup: 'Setup torneo',
+    adminSetupHint: 'Questo form è funzionante e per ora salva una bozza locale in questo browser.',
+    tournamentName: 'Nome torneo',
+    expectedTeams: 'Squadre previste',
+    tables: 'Campi',
+    matchDuration: 'Durata partita (minuti)',
+    saveDraft: 'Salva bozza',
+    saved: 'Bozza salvata',
+    notSaved: 'Non ancora salvata',
+    backendFoundation: 'Base backend',
+    supabaseReady: 'Configurazione Supabase rilevata',
+    supabaseMissing: 'Supabase non ancora collegato',
+    schemaReady: 'Lo schema PostgreSQL iniziale è versionato in supabase/migrations.',
+    playerDemo: 'Vista squadra demo',
+    nextMatch: 'Prossima partita',
+    queuePosition: 'Partite davanti',
+    assignedTable: 'Campo assegnato',
+    startTimer: 'Avvia timer',
+    submitResult: 'Inserisci risultato',
+    laterMilestone: 'Prossima milestone',
+    tvDemo: 'Anteprima tabellone live',
+    activeTables: 'Campi attivi',
+    upcoming: 'Prossime',
+    field: 'Campo',
+    playing: 'In gioco',
+    waiting: 'In attesa',
+    demoData: 'Dati demo',
+    saveNote: 'Solo bozza locale · il salvataggio su database arriva dopo',
+    architecture: 'Modello dati',
+    architectureCopy: 'Torneo → gironi / squadre / campi → partite e stato della coda.',
+  },
 } as const;
 
 export type TranslationKey = keyof typeof translations.en;
-export function translate(language: Language, key: TranslationKey) { return translations[language][key]; }
+
+export function translate(language: Language, key: TranslationKey) {
+  return translations[language][key];
+}
