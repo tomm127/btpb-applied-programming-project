@@ -3,6 +3,9 @@
 Course project for **64323-01 Applied Programming Projects (HS 2026)**  
 University of Basel — Tommaso Antonini
 
+
+Live demo: https://btpb-applied-programming-project.pages.dev/
+
 ## Project idea
 
 BTPB is a browser-based platform for running small foosball tournaments in near real time.
