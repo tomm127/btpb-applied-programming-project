@@ -1,0 +1,1887 @@
+/* ==========================================================================
+   BTPB TV — LIGHT THEME V4
+   Updates requested:
+   - remove BTPB LIVE pill
+   - fixed top-left title only
+   - field labels (CAMPO 1/2) larger like section headings
+   - both live field cards use the same strong warm background
+   ========================================================================== */
+
+.screen-mode.tv-v2 {
+  --tv-bg: #f4f1ea;
+  --tv-surface: #fffdfa;
+  --tv-surface-2: #f8f4ec;
+  --tv-ink: #18283a;
+  --tv-muted: #66717c;
+  --tv-soft: #8f9697;
+  --tv-line: #d8d3c8;
+
+  --tv-teal: #89b4ad;
+  --tv-teal-soft: #e7f0ee;
+  --tv-gold: #ceb57b;
+  --tv-gold-soft: #f4ead1;
+  --tv-terracotta: #c98a79;
+  --tv-terracotta-soft: #f2e4dd;
+  --tv-danger: #b96962;
+
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--tv-bg) !important;
+  color: var(--tv-ink) !important;
+  padding: clamp(14px, 1.1vw, 22px) clamp(16px, 1.45vw, 30px) clamp(12px, .9vw, 18px) !important;
+  display: grid;
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+  gap: clamp(10px, .8vw, 15px);
+  font-feature-settings: "tnum" 1;
+}
+
+.screen-mode.tv-v2 * { box-sizing: border-box; }
+
+.tv-v2 .connection-banner {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  z-index: 100;
+}
+
+.tv-v2 .tv-header {
+  min-height: clamp(66px, 7vh, 88px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 2px solid #cbc6bb;
+  padding-bottom: clamp(9px, .8vh, 13px);
+}
+
+.tv-v2 .tv-brand-block {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.15vw, 22px);
+  min-width: 0;
+}
+
+.tv-v2 .tv-brand-block h1 {
+  margin: 0;
+  font-size: clamp(30px, 2.5vw, 46px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: var(--tv-ink) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .screen-exit {
+  color: #777c80 !important;
+  font-size: clamp(12px, .8vw, 16px);
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+}
+
+/* FIELDS */
+.tv-v2 .tv-fields {
+  display: grid;
+  grid-template-columns: repeat(var(--tv-field-cols), minmax(0,1fr));
+  gap: clamp(10px, .75vw, 14px);
+}
+
+.tv-v2 .tv-field {
+  position: relative;
+  min-height: clamp(182px, 19.4vh, 240px);
+  border: 1px solid #d8c998;
+  border-top: 4px solid var(--tv-gold);
+  border-radius: clamp(15px, 1vw, 19px);
+  background:
+    linear-gradient(180deg, rgba(244,234,209,.92), rgba(244,234,209,.72) 45%, rgba(255,253,250,.98) 100%),
+    var(--tv-surface) !important;
+  color: var(--tv-ink) !important;
+  box-shadow: 0 5px 15px rgba(25,31,36,.055);
+  padding: clamp(15px, 1.05vw, 21px);
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  overflow: visible;
+}
+
+.tv-v2 .tv-field.free {
+  border-top-color: #b9bbb5;
+  border-color: var(--tv-line);
+  place-items: center;
+  align-content: center;
+  color: #8e918d !important;
+  background: var(--tv-surface-2) !important;
+  box-shadow: none;
+}
+
+.tv-v2 .tv-field.free .tv-field-name {
+  position: absolute;
+  top: clamp(15px, 1vw, 20px);
+  left: clamp(15px, 1vw, 20px);
+}
+
+.tv-v2 .tv-field-name {
+  color: var(--tv-ink) !important;
+  font-size: clamp(18px, 1.2vw, 24px);
+  font-weight: 950;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.tv-v2 .tv-field-teams {
+  min-width: 0;
+  align-self: center;
+  display: grid;
+  gap: clamp(3px, .3vh, 6px);
+  padding: 8px 0;
+}
+
+.tv-v2 .tv-field-teams strong {
+  font-size: clamp(30px, 2.35vw, 46px);
+  line-height: .98;
+  letter-spacing: -.025em;
+  color: var(--tv-ink) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-field-teams > span {
+  color: #8f8d84 !important;
+  font-size: clamp(12px, .76vw, 15px);
+  font-weight: 950;
+}
+
+.tv-v2 .tv-field-clock {
+  justify-self: end;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 175px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.74);
+  border: 1px solid rgba(24,40,58,.10);
+  box-shadow: 0 2px 6px rgba(0,0,0,.03);
+  font-size: clamp(32px, 2.8vw, 54px);
+  line-height: .9;
+  font-weight: 950;
+  letter-spacing: -.04em;
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-free {
+  font-size: clamp(30px, 2.15vw, 42px);
+  font-weight: 950;
+  letter-spacing: .07em;
+}
+
+.tv-v2 .tv-new-match-label {
+  position: absolute;
+  right: 13px;
+  top: 11px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #ffffffcc;
+  color: #6e5c28 !important;
+  border: 1px solid #dac89d;
+  font-size: clamp(10px, .65vw, 13px);
+  font-weight: 950;
+  letter-spacing: .08em;
+}
+
+.tv-v2 .tv-field.new-match {
+  animation: tvFieldPulseV4 2.8s ease-out;
+}
+
+@keyframes tvFieldPulseV4 {
+  0% { box-shadow: 0 0 0 0 rgba(206,181,123,.26); }
+  42% { box-shadow: 0 0 0 7px rgba(206,181,123,.10); }
+  100% { box-shadow: 0 5px 15px rgba(25,31,36,.055); }
+}
+
+/* MIDDLE */
+.tv-v2 .tv-middle {
+  min-height: 0;
+  display: grid;
+  gap: clamp(10px, .8vw, 15px);
+}
+
+.tv-v2 .tv-middle-groups {
+  grid-template-columns: minmax(260px,.84fr) minmax(460px,1.4fr) minmax(260px,.84fr);
+}
+
+.tv-v2 .tv-middle-knockout {
+  grid-template-columns: minmax(420px,.95fr) minmax(0,1.7fr);
+}
+
+.tv-v2 .tv-queue-panel,
+.tv-v2 .tv-standing-side,
+.tv-v2 .tv-bracket-panel {
+  min-height: 0;
+  background: var(--tv-surface) !important;
+  color: var(--tv-ink) !important;
+  border: 1px solid var(--tv-line);
+  border-radius: clamp(15px, 1vw, 19px);
+  padding: clamp(14px, 1vw, 19px);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(25,31,36,.045);
+}
+
+.tv-v2 .tv-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(9px, .75vh, 13px);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.tv-v2 .tv-section-title > span {
+  font-size: clamp(18px, 1.2vw, 24px);
+  font-weight: 950;
+  letter-spacing: .12em;
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-section-title > strong {
+  font-size: clamp(13px, .82vw, 16px);
+  color: var(--tv-muted) !important;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* QUEUE */
+.tv-v2 .tv-queue-panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0,1fr);
+  border-top: 4px solid var(--tv-terracotta);
+}
+
+.tv-v2 .tv-prepare {
+  border: 1px solid #d7c186;
+  background: var(--tv-gold-soft) !important;
+  border-radius: clamp(13px, .9vw, 17px);
+  padding: clamp(14px, 1vw, 20px);
+}
+
+.tv-v2 .tv-prepare.flash { animation: tvPreparePulseV4 2.8s ease-out; }
+@keyframes tvPreparePulseV4 {
+  0%, 35% { background: #e9ddb8 !important; transform: scale(1.008); }
+  100% { background: var(--tv-gold-soft) !important; transform: none; }
+}
+
+.tv-v2 .tv-prepare-label {
+  color: #6e5c28 !important;
+  font-size: clamp(17px, 1.08vw, 22px);
+  font-weight: 950;
+  letter-spacing: .12em;
+}
+
+.tv-v2 .tv-prepare-stage {
+  color: #7a725f !important;
+  font-size: clamp(14px, .9vw, 18px);
+  margin-top: 4px;
+  font-weight: 850;
+}
+
+.tv-v2 .tv-prepare-match {
+  margin-top: clamp(9px, .75vh, 13px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: clamp(14px, 1vw, 24px);
+  align-items: center;
+  justify-items: center;
+  font-size: clamp(30px, 2.2vw, 44px);
+  line-height: .98;
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-prepare-match strong {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-prepare-match strong:first-child {
+  text-align: right;
+  justify-self: end;
+  padding-right: clamp(4px, .35vw, 10px);
+}
+
+.tv-v2 .tv-prepare-match strong:last-child {
+  text-align: left;
+  justify-self: start;
+  padding-left: clamp(4px, .35vw, 10px);
+}
+
+.tv-v2 .tv-prepare-match > span {
+  color: #8f8261 !important;
+  font-size: clamp(13px, .85vw, 17px);
+  font-weight: 950;
+  justify-self: center;
+}
+
+.tv-v2 .tv-empty-queue {
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  color: #969791 !important;
+  font-size: clamp(19px, 1.3vw, 26px);
+}
+
+.tv-v2 .tv-next-list {
+  display: grid;
+  grid-template-rows: repeat(var(--tv-next-count), minmax(0,1fr));
+  align-content: stretch;
+  margin-top: clamp(6px, .5vh, 9px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-next-row {
+  display: grid;
+  grid-template-columns: clamp(32px, 2.05vw, 42px) minmax(0,1fr);
+  gap: clamp(8px, .65vw, 12px);
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid #e4e0d7;
+  padding: clamp(5px, .34vh, 8px) 0;
+}
+
+.tv-v2 .tv-next-row > span {
+  color: #8d908d !important;
+  font-size: clamp(16px, 1.05vw, 20px);
+  font-weight: 950;
+}
+
+.tv-v2 .tv-next-row > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(98px,.27fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(10px, .75vw, 15px);
+}
+
+.tv-v2 .tv-next-row small {
+  color: var(--tv-muted) !important;
+  font-size: clamp(14px, .95vw, 18px);
+  font-weight: 850;
+  line-height: 1.08;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-next-row strong {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(19px, 1.25vw, 24px);
+  line-height: 1.08;
+  color: var(--tv-ink) !important;
+  font-weight: 900;
+}
+
+.tv-v2 .tv-next-row em {
+  color: #979b98 !important;
+  font-style: normal;
+  font-size: .78em;
+}
+
+/* STANDINGS */
+.tv-v2 .tv-standing-side {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0,1fr) auto;
+  border-top: 4px solid var(--tv-teal);
+}
+.tv-v2 .tv-standing-right { border-top-color: var(--tv-gold); }
+
+.tv-v2 .tv-standing-side h2 {
+  margin: 0 0 clamp(8px, .7vh, 12px);
+  font-size: clamp(31px, 2.3vw, 42px);
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: var(--tv-ink) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-standing-head,
+.tv-v2 .tv-standing-row {
+  display: grid;
+  grid-template-columns: clamp(29px, 2vw, 40px) minmax(0,1fr) clamp(38px, 2.5vw, 52px) clamp(44px, 2.9vw, 58px);
+  gap: clamp(5px, .4vw, 8px);
+  align-items: center;
+  border-bottom: 1px solid #e4e0d7;
+}
+
+.tv-v2 .tv-standing-head {
+  min-height: clamp(30px, 2.9vh, 38px);
+  color: #858b88 !important;
+  font-size: clamp(12px, .78vw, 15px);
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.tv-v2 .tv-standing-body {
+  min-height: 0;
+  display: grid;
+  align-content: start;
+}
+
+.tv-v2 .tv-standing-row {
+  min-height: clamp(44px, 4.6vh, 58px);
+  font-size: clamp(19px, 1.25vw, 24px);
+  line-height: 1.04;
+}
+
+.tv-v2 .tv-standing-row > span:first-child {
+  color: #929692 !important;
+  font-weight: 800;
+}
+
+.tv-v2 .tv-standing-row > strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--tv-ink) !important;
+  font-weight: 900;
+}
+
+.tv-v2 .tv-standing-row > span:nth-last-child(-n+2) {
+  text-align: right;
+  font-weight: 950;
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-empty-standing {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: #969993 !important;
+  font-size: clamp(17px, 1.15vw, 23px);
+}
+
+.tv-v2 .tv-page-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-top: clamp(7px, .7vh, 11px);
+}
+
+.tv-v2 .tv-page-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d0cec7;
+  transition: width .25s ease, background .25s ease;
+}
+
+.tv-v2 .tv-page-dots span.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--tv-teal);
+}
+
+/* BRACKET */
+.tv-v2 .tv-bracket-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  border-top: 4px solid var(--tv-teal);
+}
+.tv-v2 .tv-bracket-panel .knockout-wrap { margin: 0; min-height: 0; overflow: hidden; }
+.tv-v2 .tv-bracket-panel .knockout-scroll { height: 100%; overflow: auto; }
+.tv-v2 .tv-bracket-panel .knockout-grid { grid-auto-columns: minmax(205px,1fr); gap: 13px; min-height: 100%; }
+.tv-v2 .tv-bracket-panel .knockout-round { min-width: 205px; }
+.tv-v2 .tv-bracket-panel .bracket-match { min-width: 200px; background: #fff !important; border-color: var(--tv-line) !important; }
+.tv-v2 .tv-bracket-panel .bracket-team { border-color: #e6e1d7 !important; padding: 10px 11px; font-size: clamp(14px, .95vw, 18px); color: var(--tv-ink) !important; }
+.tv-v2 .tv-bracket-panel .bracket-team.winner { background: var(--tv-teal-soft) !important; }
+.tv-v2 .tv-bracket-panel .knockout-round-title { border-color: var(--tv-line) !important; }
+.tv-v2 .tv-bracket-panel .knockout-round-title strong { color: var(--tv-ink) !important; font-size: clamp(15px,1vw,19px); }
+.tv-v2 .tv-bracket-panel .knockout-round-title span,
+.tv-v2 .tv-bracket-panel .bracket-seed { color: var(--tv-muted) !important; }
+
+/* FOOTER */
+.tv-v2 .tv-footer {
+  min-height: clamp(78px, 8.8vh, 106px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(13px, 1.1vw, 20px);
+  align-items: center;
+  border-top: 2px solid #cbc6bb;
+  padding-top: clamp(9px, .75vh, 12px);
+  color: var(--tv-ink) !important;
+}
+
+.tv-v2 .tv-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, .8vw, 14px);
+}
+
+.tv-v2 .tv-footer-brand img {
+  width: clamp(60px, 4.8vw, 84px);
+  height: clamp(60px, 4.8vw, 84px);
+  border-radius: clamp(10px, .8vw, 14px);
+  object-fit: cover;
+  box-shadow: 0 3px 9px rgba(0,0,0,.06);
+}
+.tv-v2 .tv-footer-brand > div { display: grid; gap: 2px; }
+.tv-v2 .tv-footer-brand strong { font-size: clamp(24px, 1.65vw, 32px); letter-spacing: -.03em; color: var(--tv-ink) !important; }
+.tv-v2 .tv-footer-brand span { color: var(--tv-muted) !important; font-size: clamp(12px, .8vw, 15px); }
+
+.tv-v2 .tv-qr-copy {
+  justify-self: end;
+  text-align: right;
+  display: grid;
+  gap: 2px;
+}
+.tv-v2 .tv-qr-copy strong { font-size: clamp(20px, 1.35vw, 27px); color: var(--tv-ink) !important; }
+.tv-v2 .tv-qr-copy span { color: var(--tv-muted) !important; font-size: clamp(12px, .8vw, 15px); }
+.tv-v2 .tv-qr-copy small { color: #8c908d !important; font-size: clamp(9px, .62vw, 12px); max-width: 460px; white-space: normal; overflow-wrap: anywhere; }
+
+.tv-v2 .tv-qr {
+  background: #fff !important;
+  padding: 5px;
+  border: 1px solid var(--tv-line);
+  border-radius: 10px;
+  line-height: 0;
+}
+.tv-v2 .tv-qr img { width: clamp(72px, 5.5vw, 98px); height: clamp(72px, 5.5vw, 98px); display: block; }
+
+/* PAUSE */
+.tv-v2 .tv-tournament-pause {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(243,240,232,.97) !important;
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  color: var(--tv-ink) !important;
+  text-align: center;
+  padding: 4vw;
+}
+.tv-v2 .tv-tournament-pause > div { display: grid; place-items: center; gap: clamp(8px,1vh,16px); }
+.tv-v2 .tv-tournament-pause span { color: var(--tv-danger) !important; font-size: clamp(64px,8vw,150px); line-height: .7; }
+.tv-v2 .tv-tournament-pause strong { font-size: clamp(54px,7vw,130px); line-height: .88; letter-spacing: -.06em; color: var(--tv-ink) !important; }
+.tv-v2 .tv-tournament-pause p { margin: 0; color: var(--tv-muted) !important; font-size: clamp(20px,2vw,38px); }
+
+@media (max-width: 1250px) {
+  .screen-mode.tv-v2 { height: auto; min-height: 100vh; overflow: auto; }
+  .tv-v2 .tv-fields { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .tv-v2 .tv-middle-groups { grid-template-columns: 1fr 1.35fr; }
+  .tv-v2 .tv-standing-right { grid-column: 1 / -1; }
+  .tv-v2 .tv-middle-knockout { grid-template-columns: 1fr; }
+  .tv-v2 .tv-standing-row { min-height: 46px; }
+}
+
+@media (max-width: 850px) {
+  .tv-v2 .tv-middle-groups { grid-template-columns: 1fr; }
+  .tv-v2 .tv-queue-panel { grid-row: 1; }
+  .tv-v2 .tv-standing-left,
+  .tv-v2 .tv-standing-right { grid-column: auto; }
+  .tv-v2 .tv-fields { grid-template-columns: 1fr !important; }
+  .tv-v2 .tv-footer { grid-template-columns: 1fr auto; }
+  .tv-v2 .tv-footer-brand { display: none; }
+}
+
+
+/* TV prepare half-centering fix */
+.tv-v2 .tv-prepare-match {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  gap: clamp(14px, 1vw, 24px) !important;
+  align-items: center !important;
+}
+
+.tv-v2 .tv-prepare-match strong {
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+.tv-v2 .tv-prepare-match strong:first-child {
+  text-align: center !important;
+  justify-self: stretch !important;
+  padding-right: 0 !important;
+}
+
+.tv-v2 .tv-prepare-match strong:last-child {
+  text-align: center !important;
+  justify-self: stretch !important;
+  padding-left: 0 !important;
+}
+
+.tv-v2 .tv-prepare-match > span {
+  justify-self: center !important;
+  text-align: center !important;
+}
+
+
+/* TV live VS style fix */
+.tv-v2 .tv-field-teams > span {
+  color: #8b7650 !important;
+  font-size: clamp(18px, 1.1vw, 24px) !important;
+  font-weight: 950 !important;
+  letter-spacing: .08em !important;
+  line-height: 1 !important;
+  text-transform: lowercase !important;
+}
+
+/* BTPB TV NO STANDINGS + CENTERED QUEUE V1 START */
+
+/* Group phase:
+   live fields on top, lots of visual breathing room,
+   next 8 matches centered below at roughly one-third width. */
+.tv-v2 .tv-middle-queue-only {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 33.333%);
+  justify-content: center;
+  align-content: start;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-queue-panel {
+  width: 100%;
+  min-width: 0;
+  max-height: 100%;
+}
+
+/* Compact the queue slightly so 8 matches fit comfortably
+   without turning it into a dominant full-width block. */
+.tv-v2 .tv-middle-queue-only .tv-section-title {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-section-title > span {
+  font-size: clamp(16px, 1vw, 21px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-section-title > strong {
+  font-size: clamp(11px, .72vw, 14px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare {
+  padding: clamp(10px, .72vw, 14px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-label {
+  font-size: clamp(14px, .9vw, 18px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-stage {
+  font-size: clamp(11px, .72vw, 14px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-match {
+  margin-top: 7px;
+  gap: 8px;
+  font-size: clamp(20px, 1.4vw, 28px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-match span {
+  font-size: 11px;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row {
+  grid-template-columns: 26px minmax(0,1fr);
+  gap: 7px;
+  padding: clamp(4px, .28vh, 6px) 0;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row > span {
+  font-size: clamp(13px, .8vw, 16px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row > div {
+  grid-template-columns: minmax(68px,.26fr) minmax(0,1fr);
+  gap: 7px;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row small {
+  font-size: clamp(11px, .72vw, 14px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row strong {
+  font-size: clamp(14px, .9vw, 18px);
+}
+
+/* Give the field area a little more presence now that standings are gone. */
+.tv-v2 .tv-fields {
+  align-self: start;
+}
+
+@media (max-width: 1200px) {
+  .tv-v2 .tv-middle-queue-only {
+    grid-template-columns: minmax(330px, 42%);
+  }
+}
+
+@media (max-width: 850px) {
+  .tv-v2 .tv-middle-queue-only {
+    grid-template-columns: minmax(300px, 56%);
+  }
+}
+
+/* BTPB TV NO STANDINGS + CENTERED QUEUE V1 END */
+
+/* BTPB TV QUEUE BIGGER TEXT V2 START */
+
+/* Keep the queue at about one third of the TV width,
+   but use the available vertical space instead of collapsing around content. */
+.tv-v2 .tv-middle-queue-only {
+  grid-template-columns: minmax(400px, 34%);
+  align-content: stretch;
+  align-items: stretch;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-queue-panel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: clamp(17px, 1.15vw, 23px);
+}
+
+/* Header */
+.tv-v2 .tv-middle-queue-only .tv-section-title {
+  margin-bottom: clamp(12px, .9vh, 17px);
+  padding-bottom: clamp(11px, .8vh, 15px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-section-title > span {
+  font-size: clamp(20px, 1.35vw, 27px);
+  letter-spacing: .11em;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-section-title > strong {
+  font-size: clamp(15px, .95vw, 19px);
+}
+
+/* PREPARATEVI becomes the clear focal point */
+.tv-v2 .tv-middle-queue-only .tv-prepare {
+  padding: clamp(16px, 1.05vw, 22px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-label {
+  font-size: clamp(21px, 1.35vw, 27px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-stage {
+  margin-top: 5px;
+  font-size: clamp(16px, 1.02vw, 20px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-match {
+  margin-top: clamp(12px, .9vh, 16px);
+  gap: clamp(10px, .7vw, 16px);
+  font-size: clamp(27px, 1.75vw, 36px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-prepare-match span {
+  font-size: clamp(13px, .8vw, 16px);
+}
+
+/* Use all remaining height for the following matches. */
+.tv-v2 .tv-middle-queue-only .tv-next-list {
+  height: 100%;
+  min-height: 0;
+  margin-top: clamp(9px, .7vh, 13px);
+  align-content: stretch;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row {
+  grid-template-columns: clamp(28px, 1.9vw, 38px) minmax(0, 1fr);
+  gap: clamp(9px, .65vw, 13px);
+  min-height: 0;
+  padding: clamp(7px, .55vh, 11px) 0;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row > span {
+  font-size: clamp(18px, 1.15vw, 23px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row > div {
+  grid-template-columns: minmax(92px, .28fr) minmax(0, 1fr);
+  gap: clamp(10px, .7vw, 15px);
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row small {
+  font-size: clamp(16px, 1.02vw, 20px);
+  line-height: 1.05;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row strong {
+  font-size: clamp(21px, 1.35vw, 28px);
+  line-height: 1.04;
+}
+
+.tv-v2 .tv-middle-queue-only .tv-next-row em {
+  font-size: .72em;
+}
+
+/* Empty queue should also use the panel space. */
+.tv-v2 .tv-middle-queue-only .tv-empty-queue {
+  min-height: 180px;
+  font-size: clamp(24px, 1.55vw, 32px);
+}
+
+@media (max-width: 1200px) {
+  .tv-v2 .tv-middle-queue-only {
+    grid-template-columns: minmax(390px, 42%);
+  }
+}
+
+@media (max-width: 900px) {
+  .tv-v2 .tv-middle-queue-only {
+    grid-template-columns: minmax(360px, 54%);
+  }
+
+  .tv-v2 .tv-middle-queue-only .tv-next-row strong {
+    font-size: clamp(19px, 1.5vw, 24px);
+  }
+}
+
+/* BTPB TV QUEUE BIGGER TEXT V2 END */
+
+/* BTPB TV SIDE LAYOUT V1 START */
+
+/* GROUP PHASE ONLY:
+   - live fields on the LEFT, stacked vertically
+   - upcoming matches on the RIGHT
+   - balanced spacing, not cramped and not too sparse
+   - footer remains at the bottom
+   - knockout layout remains unchanged
+*/
+.screen-mode.tv-v2:has(.tv-middle-queue-only) {
+  grid-template-columns: minmax(0, 1.06fr) minmax(430px, 0.94fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 1vw, 20px);
+  row-gap: clamp(10px, .8vw, 15px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-footer {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+/* LEFT: fields one below another, filling the available height elegantly. */
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields {
+  min-height: 0;
+  height: 100%;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
+  gap: clamp(12px, .9vw, 18px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field {
+  min-height: 0;
+  height: 100%;
+  padding: clamp(18px, 1.15vw, 24px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field-name {
+  font-size: clamp(20px, 1.25vw, 25px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field-teams {
+  gap: clamp(2px, .24vh, 5px);
+  padding: 6px 0;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field-teams strong {
+  font-size: clamp(30px, 2.3vw, 46px);
+  line-height: .98;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field-teams span {
+  font-size: clamp(16px, .95vw, 19px);
+  font-weight: 950;
+  color: #7f7459 !important;
+  letter-spacing: .06em;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-field-clock {
+  min-width: clamp(180px, 13vw, 240px);
+  font-size: clamp(34px, 2.7vw, 56px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields .tv-free {
+  font-size: clamp(28px, 2vw, 40px);
+}
+
+/* RIGHT: queue panel occupies the full right column height. */
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: stretch;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-queue-panel {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: clamp(16px, 1.05vw, 22px);
+}
+
+/* Queue header */
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-section-title {
+  margin-bottom: clamp(10px, .8vh, 15px);
+  padding-bottom: clamp(10px, .8vh, 14px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-section-title > span {
+  font-size: clamp(20px, 1.28vw, 26px);
+  letter-spacing: .12em;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-section-title > strong {
+  font-size: clamp(14px, .88vw, 18px);
+}
+
+/* First upcoming match */
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-prepare {
+  padding: clamp(15px, 1vw, 21px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-prepare-label {
+  font-size: clamp(19px, 1.2vw, 24px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-prepare-stage {
+  font-size: clamp(15px, .95vw, 19px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-prepare-match {
+  margin-top: clamp(10px, .75vh, 14px);
+  gap: clamp(10px, .75vw, 16px);
+  font-size: clamp(26px, 1.75vw, 36px);
+  line-height: .98;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-prepare-match span {
+  font-size: clamp(14px, .82vw, 17px);
+}
+
+/* Remaining rows use the full height available.
+   10 rows should fit on a normal TV without becoming tiny. */
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-list {
+  height: 100%;
+  min-height: 0;
+  margin-top: clamp(9px, .65vh, 12px);
+  display: grid;
+  grid-template-rows: repeat(var(--tv-next-count), minmax(0, 1fr));
+  align-content: stretch;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row {
+  grid-template-columns: clamp(28px, 1.8vw, 37px) minmax(0,1fr);
+  gap: clamp(8px, .6vw, 12px);
+  padding: clamp(6px, .42vh, 9px) 0;
+  min-height: 0;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row > span {
+  font-size: clamp(17px, 1.02vw, 21px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row > div {
+  grid-template-columns: minmax(88px, .26fr) minmax(0, 1fr);
+  gap: clamp(10px, .72vw, 15px);
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row small {
+  font-size: clamp(15px, .9vw, 18px);
+  line-height: 1.04;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row strong {
+  font-size: clamp(22px, 1.32vw, 29px);
+  line-height: 1.02;
+}
+
+.screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-empty-queue {
+  min-height: 180px;
+  font-size: clamp(24px, 1.45vw, 32px);
+}
+
+/* Fallback on narrower screens */
+@media (max-width: 1350px) {
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) {
+    grid-template-columns: minmax(0, 1fr) minmax(370px, .92fr);
+  }
+
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only .tv-next-row strong {
+    font-size: clamp(20px, 1.28vw, 25px);
+  }
+}
+
+@media (max-width: 980px) {
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-header,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-footer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* BTPB TV SIDE LAYOUT V1 END */
+
+/* BTPB TV FIXED 10 QUEUE ROWS V1 START */
+
+/* The right-hand queue is always a stable 10-row grid.
+   If fewer than 10 matches exist, the remaining numbered rows stay visible. */
+.tv-v2 .tv-queue-fixed-10 {
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+}
+
+.tv-v2 .tv-fixed-queue-list {
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-row {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(30px, 1.8vw, 38px) minmax(0, 1fr);
+  gap: clamp(9px, .62vw, 13px);
+  align-items: center;
+  padding: clamp(5px, .42vh, 9px) clamp(3px, .2vw, 5px);
+  border-bottom: 1px solid #e4e0d7;
+}
+
+.tv-v2 .tv-fixed-queue-number {
+  color: #8d908d !important;
+  font-size: clamp(17px, 1vw, 21px);
+  font-weight: 950;
+  text-align: left;
+}
+
+.tv-v2 .tv-fixed-queue-content {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(104px, .25fr) minmax(0, 1fr);
+  gap: clamp(10px, .75vw, 16px);
+  align-items: center;
+}
+
+.tv-v2 .tv-fixed-queue-meta {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tv-v2 .tv-fixed-queue-meta > strong {
+  color: #6e5c28 !important;
+  font-size: clamp(14px, .88vw, 18px);
+  font-weight: 1000;
+  letter-spacing: .08em;
+}
+
+.tv-v2 .tv-fixed-queue-meta > small {
+  color: var(--tv-muted) !important;
+  font-size: clamp(14px, .86vw, 18px);
+  font-weight: 850;
+  line-height: 1.04;
+}
+
+.tv-v2 .tv-fixed-queue-match {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: clamp(7px, .48vw, 10px);
+  font-size: clamp(20px, 1.28vw, 28px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong {
+  min-width: 0;
+  color: var(--tv-ink) !important;
+  font-weight: 950;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong:first-child {
+  text-align: right;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong:last-child {
+  text-align: left;
+}
+
+.tv-v2 .tv-fixed-queue-match > em {
+  color: #979b98 !important;
+  font-size: .62em;
+  font-style: normal;
+  font-weight: 900;
+}
+
+/* First row = PREPARATEVI, visually distinct but still the same row height. */
+.tv-v2 .tv-fixed-queue-row.prepare {
+  margin: 2px 0;
+  padding-left: clamp(8px, .55vw, 12px);
+  padding-right: clamp(8px, .55vw, 12px);
+  border: 1px solid #d7c186;
+  border-radius: clamp(11px, .75vw, 15px);
+  background: var(--tv-gold-soft) !important;
+}
+
+.tv-v2 .tv-fixed-queue-row.prepare.flash {
+  animation: tvPrepareFixedRowPulse 2.8s ease-out;
+}
+
+@keyframes tvPrepareFixedRowPulse {
+  0%, 35% {
+    background: #e9ddb8 !important;
+    transform: scale(1.006);
+  }
+  100% {
+    background: var(--tv-gold-soft) !important;
+    transform: none;
+  }
+}
+
+/* Empty rows stay visible instead of collapsing. */
+.tv-v2 .tv-fixed-queue-row.empty {
+  opacity: .72;
+}
+
+.tv-v2 .tv-fixed-queue-row.empty .tv-fixed-queue-number {
+  color: #b3b4af !important;
+}
+
+.tv-v2 .tv-fixed-queue-empty-line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #e9e5dc 0%, #efebe3 58%, transparent 100%);
+}
+
+/* Old queue elements are no longer used in the fixed-10 layout. */
+.tv-v2 .tv-queue-fixed-10 .tv-prepare,
+.tv-v2 .tv-queue-fixed-10 .tv-next-list,
+.tv-v2 .tv-queue-fixed-10 .tv-empty-queue {
+  display: none !important;
+}
+
+@media (max-width: 1350px) {
+  .tv-v2 .tv-fixed-queue-content {
+    grid-template-columns: minmax(88px, .24fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .tv-v2 .tv-fixed-queue-match {
+    font-size: clamp(18px, 1.18vw, 24px);
+  }
+}
+
+/* BTPB TV FIXED 10 QUEUE ROWS V1 END */
+
+/* BTPB TV TEAM LABEL FIX V1 START */
+
+/* TeamLabel must inherit the large field-team typography, not the VS style. */
+.tv-v2 .tv-field-teams > strong .team-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .34em;
+  max-width: 100%;
+  color: var(--tv-ink) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  min-width: 0;
+  color: var(--tv-ink) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* Same protection for the fixed queue. */
+.tv-v2 .tv-fixed-queue-match > strong .team-label {
+  max-width: 100%;
+  color: var(--tv-ink) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  min-width: 0;
+  color: var(--tv-ink) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* BTPB TV TEAM LABEL FIX V1 END */
+
+/* BTPB TV BIGGER TYPE V2 START */
+
+/*
+ * Bigger TV typography, but names are constrained inside their own boxes:
+ * - field names may wrap naturally
+ * - queue names stay on one line and ellipsize instead of overlapping
+ * - avatars are fixed-size flex items
+ */
+
+/* Header */
+.tv-v2 .tv-brand-block h1 {
+  font-size: clamp(34px, 2.75vw, 52px);
+  line-height: 1;
+}
+
+/* Field cards */
+.tv-v2 .tv-field {
+  padding: clamp(17px, 1.15vw, 23px);
+  row-gap: clamp(4px, .45vh, 8px);
+}
+
+.tv-v2 .tv-field-name {
+  font-size: clamp(21px, 1.38vw, 28px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-field-teams {
+  gap: clamp(6px, .55vh, 10px);
+  padding: clamp(10px, 1vh, 15px) 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(35px, 2.62vw, 52px);
+  line-height: 1.04;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .34em;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.04;
+}
+
+.tv-v2 .tv-field-teams > span {
+  font-size: clamp(14px, .86vw, 18px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-field-clock {
+  min-width: 190px;
+  padding: 13px 20px;
+  font-size: clamp(36px, 3vw, 58px);
+}
+
+.tv-v2 .tv-free {
+  font-size: clamp(34px, 2.4vw, 48px);
+}
+
+/* Main queue title */
+.tv-v2 .tv-section-title > span {
+  font-size: clamp(21px, 1.38vw, 28px);
+}
+
+.tv-v2 .tv-section-title > strong {
+  font-size: clamp(15px, .95vw, 19px);
+}
+
+/* Fixed ten-row queue */
+.tv-v2 .tv-fixed-queue-row {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-number {
+  font-size: clamp(17px, 1.05vw, 22px);
+}
+
+.tv-v2 .tv-fixed-queue-content {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-meta strong {
+  font-size: clamp(15px, .94vw, 19px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-fixed-queue-meta small {
+  font-size: clamp(15px, .94vw, 19px);
+  line-height: 1.02;
+}
+
+.tv-v2 .tv-fixed-queue-match {
+  min-width: 0;
+  gap: clamp(8px, .55vw, 12px);
+  font-size: clamp(22px, 1.48vw, 31px);
+  line-height: 1;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-v2 .tv-fixed-queue-match > em {
+  flex: none;
+  font-size: .64em;
+}
+
+/* Footer: a little more readable from a distance */
+.tv-v2 .tv-footer-brand strong {
+  font-size: clamp(22px, 1.4vw, 29px);
+}
+
+.tv-v2 .tv-footer-brand span,
+.tv-v2 .tv-qr-copy span {
+  font-size: clamp(13px, .82vw, 17px);
+}
+
+.tv-v2 .tv-qr-copy > strong {
+  font-size: clamp(21px, 1.32vw, 27px);
+}
+
+/* Slightly reduce only on shorter displays so the 10-row queue never collides. */
+@media (max-height: 760px) {
+  .tv-v2 .tv-field-teams > strong {
+    font-size: clamp(31px, 2.35vw, 46px);
+  }
+
+  .tv-v2 .tv-fixed-queue-match {
+    font-size: clamp(20px, 1.3vw, 27px);
+  }
+
+  .tv-v2 .tv-fixed-queue-meta strong,
+  .tv-v2 .tv-fixed-queue-meta small {
+    font-size: clamp(13px, .82vw, 17px);
+  }
+}
+
+/* BTPB TV BIGGER TYPE V2 END */
+
+/* BTPB TV SPACING TYPE V3 START */
+
+/*
+ * More distance readability:
+ * - CAMPO label separated from team names
+ * - larger live team names
+ * - larger queue names while preserving 10 fixed rows
+ * - no overlap: live names wrap inside card; queue names ellipsize
+ */
+
+/* Give every live card a little more breathing room. */
+.tv-v2 .tv-field {
+  padding: clamp(18px, 1.2vw, 25px);
+  row-gap: 0;
+}
+
+/* CAMPO N remains a heading, clearly detached from the matchup. */
+.tv-v2 .tv-field-name {
+  font-size: clamp(22px, 1.48vw, 30px);
+  line-height: 1;
+  margin-bottom: clamp(14px, 1.5vh, 22px);
+}
+
+/* Matchup occupies its own visual block. */
+.tv-v2 .tv-field-teams {
+  align-self: start;
+  min-width: 0;
+  padding: 0 0 clamp(10px, 1vh, 15px);
+  gap: clamp(7px, .7vh, 12px);
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(40px, 2.9vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .30em;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--tv-ink) !important;
+  font-size: inherit !important;
+  line-height: 1.02 !important;
+  font-weight: inherit !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-field-teams > span {
+  font-size: clamp(15px, .95vw, 20px);
+  line-height: 1;
+}
+
+/* PRONTA / timer slightly larger too, but stays anchored bottom-right. */
+.tv-v2 .tv-field-clock {
+  min-width: clamp(190px, 13vw, 220px);
+  padding: 13px 20px;
+  font-size: clamp(39px, 3.15vw, 62px);
+  line-height: .9;
+}
+
+/* Queue heading */
+.tv-v2 .tv-section-title > span {
+  font-size: clamp(23px, 1.52vw, 31px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-section-title > strong {
+  font-size: clamp(16px, 1vw, 20px);
+}
+
+/* Keep the ten rows fixed: grow horizontally, not vertically. */
+.tv-v2 .tv-fixed-queue-row {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-number {
+  font-size: clamp(18px, 1.15vw, 23px);
+  line-height: 1;
+}
+
+.tv-v2 .tv-fixed-queue-content {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* A touch more width for metadata so PROSSIMI + Girone fit comfortably. */
+.tv-v2 .tv-fixed-queue-content {
+  grid-template-columns: minmax(105px, .25fr) minmax(0, 1fr);
+  gap: clamp(12px, .8vw, 18px);
+}
+
+.tv-v2 .tv-fixed-queue-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-meta strong {
+  font-size: clamp(16px, 1.02vw, 21px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tv-v2 .tv-fixed-queue-meta small {
+  font-size: clamp(15px, .96vw, 19px);
+  line-height: 1.04;
+}
+
+.tv-v2 .tv-fixed-queue-match {
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(24px, 1.58vw, 34px);
+  line-height: 1;
+  gap: clamp(9px, .58vw, 13px);
+}
+
+.tv-v2 .tv-fixed-queue-match > strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-v2 .tv-fixed-queue-match > em {
+  flex: none;
+  font-size: .62em;
+}
+
+/* Footer: readable but still visually secondary. */
+.tv-v2 .tv-footer-brand strong {
+  font-size: clamp(23px, 1.5vw, 30px);
+}
+
+.tv-v2 .tv-footer-brand span,
+.tv-v2 .tv-qr-copy span {
+  font-size: clamp(14px, .9vw, 18px);
+}
+
+.tv-v2 .tv-qr-copy > strong {
+  font-size: clamp(22px, 1.42vw, 29px);
+}
+
+/* On shorter TVs protect vertical rhythm instead of allowing collisions. */
+@media (max-height: 760px) {
+  .tv-v2 .tv-field-name {
+    margin-bottom: clamp(10px, 1vh, 14px);
+  }
+
+  .tv-v2 .tv-field-teams > strong {
+    font-size: clamp(35px, 2.55vw, 50px);
+  }
+
+  .tv-v2 .tv-field-clock {
+    font-size: clamp(35px, 2.8vw, 54px);
+  }
+
+  .tv-v2 .tv-fixed-queue-match {
+    font-size: clamp(21px, 1.38vw, 29px);
+  }
+
+  .tv-v2 .tv-fixed-queue-meta strong,
+  .tv-v2 .tv-fixed-queue-meta small {
+    font-size: clamp(14px, .86vw, 18px);
+  }
+}
+
+/* BTPB TV SPACING TYPE V3 END */
+
+/* BTPB TV TEAM NAVY COLOR V1 START */
+
+.tv-v2 .tv-field-teams > strong,
+.tv-v2 .tv-field-teams > strong .team-label,
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  color: var(--tv-ink) !important;
+}
+
+/* BTPB TV TEAM NAVY COLOR V1 END */
+
+/* BTPB TV TEXT OVERFLOW AUDIT V1 START */
+
+/* Every major TV grid item is allowed to shrink inside the viewport. */
+.screen-mode.tv-v2,
+.tv-v2 .tv-header,
+.tv-v2 .tv-fields,
+.tv-v2 .tv-middle,
+.tv-v2 .tv-footer,
+.tv-v2 .tv-field,
+.tv-v2 .tv-queue-panel,
+.tv-v2 .tv-bracket-panel {
+  min-width: 0;
+}
+
+/* Header text wraps if the TV/browser viewport is narrower than expected. */
+.tv-v2 .tv-brand-block,
+.tv-v2 .tv-brand-block > div,
+.tv-v2 .tv-brand-block h1 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tv-v2 .tv-brand-block h1 {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------------------------------------------------
+   LIVE FIELDS
+   Fixes cases such as "Negroni United" losing its final letters.
+   Nothing in the team-name chain clips anymore.
+   ----------------------------------------------------------------------- */
+
+.tv-v2 .tv-field-teams,
+.tv-v2 .tv-field-teams > strong,
+.tv-v2 .tv-field-teams > strong .team-label,
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.tv-v2 .tv-field-teams > strong {
+  /* Width AND height responsive: large from distance, but safe on short TVs. */
+  font-size: clamp(34px, min(2.75vw, 4.8vh), 56px) !important;
+  line-height: 1.06 !important;
+  padding-right: 4px;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label {
+  width: fit-content !important;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.tv-v2 .tv-field-teams > strong .team-label-text {
+  width: auto;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal;
+  line-height: 1.06 !important;
+}
+
+/* Keep the avatar aligned even if a long name uses two lines. */
+.tv-v2 .tv-field-teams .team-label-avatar {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+/* -----------------------------------------------------------------------
+   QUEUE
+   Previous rules intentionally ellipsized names. Full names now wrap,
+   while font size also reacts to screen height so 10 rows remain viable.
+   ----------------------------------------------------------------------- */
+
+.tv-v2 .tv-fixed-queue-content,
+.tv-v2 .tv-fixed-queue-meta,
+.tv-v2 .tv-fixed-queue-match,
+.tv-v2 .tv-fixed-queue-match > strong,
+.tv-v2 .tv-fixed-queue-match > strong .team-label,
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tv-v2 .tv-fixed-queue-match {
+  font-size: clamp(16px, min(1.45vw, 2.35vh), 30px) !important;
+  line-height: .98 !important;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong,
+.tv-v2 .tv-fixed-queue-match > strong .team-label,
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: .98;
+}
+
+.tv-v2 .tv-fixed-queue-meta strong,
+.tv-v2 .tv-fixed-queue-meta small {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  line-height: 1;
+}
+
+/* Avoid a glyph being clipped at row edges. */
+.tv-v2 .tv-fixed-queue-row,
+.tv-v2 .tv-fixed-queue-content,
+.tv-v2 .tv-fixed-queue-match {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+/* -----------------------------------------------------------------------
+   SECTION TITLES / FOOTER / QR COPY
+   ----------------------------------------------------------------------- */
+
+.tv-v2 .tv-section-title {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.tv-v2 .tv-section-title > span,
+.tv-v2 .tv-section-title > strong {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.tv-v2 .tv-footer-brand,
+.tv-v2 .tv-footer-brand > div,
+.tv-v2 .tv-qr-copy {
+  min-width: 0;
+}
+
+.tv-v2 .tv-footer-brand strong,
+.tv-v2 .tv-footer-brand span,
+.tv-v2 .tv-qr-copy strong,
+.tv-v2 .tv-qr-copy span,
+.tv-v2 .tv-qr-copy small {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------------------------------------------------
+   KNOCKOUT TV
+   ----------------------------------------------------------------------- */
+
+.tv-v2 .bracket-team strong,
+.tv-v2 .bracket-team .team-label,
+.tv-v2 .bracket-team .team-label-text {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+
+/* Narrow preview/browser windows: preserve both TV columns instead of
+   allowing a fixed minimum width to push content off-screen. */
+@media (max-width: 1250px) {
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) {
+    grid-template-columns: minmax(0,1fr) minmax(330px,.82fr) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  /* A small browser preview is more useful stacked than horizontally cut. */
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto auto !important;
+  }
+
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-header,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only,
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-footer {
+    grid-column: 1 !important;
+  }
+
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-header { grid-row: 1 !important; }
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-fields { grid-row: 2 !important; }
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-middle-queue-only { grid-row: 3 !important; }
+  .screen-mode.tv-v2:has(.tv-middle-queue-only) > .tv-footer { grid-row: 4 !important; }
+}
+
+/* BTPB TV TEXT OVERFLOW AUDIT V1 END */
+
+/* BTPB TV STABILITY AUDIT V1 START */
+
+.tv-v2 .tv-field-teams > strong .team-label,
+.tv-v2 .tv-field-teams > strong .team-label-text,
+.tv-v2 .tv-fixed-queue-match > strong .team-label,
+.tv-v2 .tv-fixed-queue-match > strong .team-label-text,
+.tv-v2 .bracket-team .team-label,
+.tv-v2 .bracket-team .team-label-text {
+  opacity: 1 !important;
+  color: var(--tv-ink) !important;
+}
+
+/* Dynamic viewport prevents browser UI from shaving pixels off the TV. */
+@supports (height: 100dvh) {
+  .screen-mode.tv-v2 {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  @media (max-width: 900px) {
+    .screen-mode.tv-v2:has(.tv-middle-queue-only) {
+      height: auto;
+      min-height: 100dvh;
+    }
+  }
+}
+
+/* BTPB TV STABILITY AUDIT V1 END */
